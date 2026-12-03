@@ -8,6 +8,7 @@ This repository is a collection of projects built while studying React.
 ```text
 investment-calculator/  Investment growth calculator
 tic-tac-toe/            Two-player Tic-Tac-Toe game
+countdown/              Timer challenges
 ```
 
 ## Investment Calculator
@@ -20,6 +21,23 @@ The project uses Node.js and npm. From the repository root, start the app with:
 
 ```bash
 cd investment-calculator
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+
+## Timer Challenges
+
+Set a player name, then try to stop each timer as close as possible to its target. The app includes four challenges from 1 to 15 seconds and shows your score or a timeout result when a challenge ends.
+
+### How to run
+
+The project uses Node.js and npm. From the repository root, start the app with:
+
+```bash
+cd countdown
 npm install
 npm run dev
 ```
