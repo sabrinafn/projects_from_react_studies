@@ -6,6 +6,7 @@ export default function Player() {
 
   function handleSubmit() {
     setNameChanged(userInput.current.value)
+    userInput.current.value = ''
   }
 
   return (
@@ -16,5 +17,5 @@ export default function Player() {
         <button onClick={handleSubmit}>Set Name</button>
       </p>
     </section>
-  );
+  )
 }
