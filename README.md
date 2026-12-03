@@ -9,6 +9,7 @@ This repository is a collection of projects built while studying React.
 investment-calculator/  Investment growth calculator
 tic-tac-toe/            Two-player Tic-Tac-Toe game
 countdown/              Timer challenges
+project-manager/        Project and task manager
 ```
 
 ## Investment Calculator
@@ -21,6 +22,23 @@ The project uses Node.js and npm. From the repository root, start the app with:
 
 ```bash
 cd investment-calculator
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+
+## Project Manager
+
+Create, select, and delete projects with a title, description, and due date. Add and delete tasks associated with each project. 
+
+### How to run
+
+The project uses Node.js and npm. From the repository root, start the app with:
+
+```bash
+cd project-manager
 npm install
 npm run dev
 ```
