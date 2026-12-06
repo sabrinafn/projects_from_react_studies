@@ -30,6 +30,18 @@ function projectReducer(state, action) {
       selectedProjectId: action.payload
     }
   }
+  if (action.type === 'START_NEW_PROJECT') {
+    return {
+      ...state,
+      selectedProjectId: null
+    }
+  }
+  if (action.type === 'CANCEL_NEW_PROJECT') {
+    return {
+      ...state,
+      selectedProjectId: undefined
+    }
+  }
   if (action.type === 'ADD_PROJECT') {
     return {
       ...state,
@@ -61,13 +73,13 @@ function App() {
     projects: projectsState.projects,
     selectedProjectId: projectsState.selectedProjectId,
     tasks: projectsState.tasks,
-    onStartAddProject: handleStartAddProject,
+    onOpenNewProjectForm: handleOpenNewProjectForm,
+    onCancelNewProjectForm: handleCancelNewProjectForm,
     onSelectProject: handleSelectProject,
-    onAddProject: handleAddProject,
+    onCreateProject: handleCreateProject,
     onDeleteProject: handleDeleteProject,
     onAddTask: handleAddTask,
-    onDeleteTask: handleDeleteTask,
-    onCancelAddProject: handleCancelAddProject
+    onDeleteTask: handleDeleteTask
   }
 
   function handleAddTask(text) {
@@ -82,15 +94,15 @@ function App() {
     dispatch({ type: 'SELECT_PROJECT', payload: id })
   }
 
-  function handleStartAddProject() {
-    dispatch({ type: 'SELECT_PROJECT', payload: null })
+  function handleOpenNewProjectForm() {
+    dispatch({ type: 'START_NEW_PROJECT' })
   }
 
-  function handleCancelAddProject() {
-    dispatch({ type: 'SELECT_PROJECT', payload: undefined })
+  function handleCancelNewProjectForm() {
+    dispatch({ type: 'CANCEL_NEW_PROJECT' })
   }
 
-  function handleAddProject(projectData) {
+  function handleCreateProject(projectData) {
     dispatch({
       type: 'ADD_PROJECT',
       payload: { ...projectData, id: Math.random() }

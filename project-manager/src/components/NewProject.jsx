@@ -5,7 +5,7 @@ import { UserContext } from "../store/context";
 import { useContext } from "react";
 
 export default function NewProject() {
-    const { onAddProject, onCancelAddProject } = useContext(UserContext)
+    const { onCreateProject, onCancelNewProjectForm } = useContext(UserContext)
     const title = useRef()
     const description = useRef()
     const dueDate = useRef()
@@ -24,7 +24,7 @@ export default function NewProject() {
             return
         }
 
-        onAddProject({
+        onCreateProject({
             title: enteredTitle,
             description: enteredDescription,
             dueDate: enteredDueDate
@@ -51,7 +51,7 @@ export default function NewProject() {
                     <li>
                         <button
                             className="text-stone-800 hover:text-stone-950"
-                            onClick={onCancelAddProject}>
+                            onClick={onCancelNewProjectForm}>
                             Cancel
                         </button>
                     </li>

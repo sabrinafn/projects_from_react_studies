@@ -4,11 +4,11 @@ export const UserContext = createContext({
     selectedProjectId: undefined,
     projects: [],
     tasks: [],
-    onStartAddProject: () => {},
+    onOpenNewProjectForm: () => {},
+    onCancelNewProjectForm: () => {},
     onSelectProject: () => {},
-    onAddProject: () => {},
+    onCreateProject: () => {},
     onDeleteProject: () => {},
     onAddTask: () => {},
-    onDeleteTask: () => {},
-    onCancelAddProject: () => {}
+    onDeleteTask: () => {}
 })
