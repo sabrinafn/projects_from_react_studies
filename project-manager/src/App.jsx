@@ -3,9 +3,7 @@ import { UserContext } from "./store/context";
 import { initialProjectState } from "./store/project-reducer";
 import projectReducer from "./store/project-reducer";
 import Sidebar from "./components/Sidebar";
-import NewProject from "./components/NewProject";
-import NoProjectSelected from "./components/NoProjectSelected";
-import SelectedProject from "./components/SelectedProject";
+import ProjectContent from "./components/ProjectContent";
 
 function App() {
   const [projectsState, dispatch] = useReducer(projectReducer, initialProjectState)
@@ -57,25 +55,15 @@ function App() {
     dispatch({ type: 'DELETE_PROJECT' })
   }
 
-  const selectedProject = projectsState.projects.find(project => project.id === projectsState.selectedProjectId)
-  const selectedProjectTasks = projectsState.tasks.filter(task => task.projectId === projectsState.selectedProjectId)
-  let content = (
-    <SelectedProject
-      project={selectedProject}
-      tasks={selectedProjectTasks} />
-  )
-
-  if (projectsState.selectedProjectId === null) {
-    content = <NewProject />
-  } else if (projectsState.selectedProjectId === undefined) {
-    content = <NoProjectSelected />
-  }
-
   return (
     <UserContext value={projectCtx}>
       <main className="h-screen my-8 flex gap-8">
         <Sidebar />
-        {content}
+        <ProjectContent
+          selectedProjectId={projectsState.selectedProjectId}
+          projects={projectsState.projects}
+          tasks={projectsState.tasks}
+        />
       </main>
     </UserContext>
   )
