@@ -1,6 +1,7 @@
 import NewTask from "./NewTask.jsx"
 import { UserContext } from "../store/context";
 import { useContext } from "react";
+import Button from "./Button"
 
 export default function Tasks({ tasks }) {
     const { onDeleteTask } = useContext(UserContext)
@@ -14,15 +15,15 @@ export default function Tasks({ tasks }) {
                 </p>
             )}
             {tasks.length > 0 && (
-                <ul className="pb-4 mt-8 rounded-md bg-stone-100">
+                <ul className="p-4 mt-8 rounded-md bg-stone-100">
                     {tasks.map(task => (
                         <li
                             key={task.id}
                             className="flex items-center justify-between mb-2">
                             <span>{task.text}</span>
-                            <button
-                                className="text-stone-700 hover:text-red-500"
-                                onClick={() => onDeleteTask(task.id)}>Clear</button>
+                            <Button
+                                variant="secondary"
+                                onClick={() => onDeleteTask(task.id)}>Clear</Button>
                         </li>
                     ))}
                 </ul>

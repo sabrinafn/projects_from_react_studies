@@ -10,7 +10,7 @@ export default function Modal({ children, buttonCaption, ref }) {
             >
                 {children}
                 <form method='dialog' className='mt-4 text-right'>
-                    <Button>{buttonCaption}</Button>
+                    <Button variant='primary'>{buttonCaption}</Button>
                 </form>
             </dialog>, document.getElementById('modal-root')
         )

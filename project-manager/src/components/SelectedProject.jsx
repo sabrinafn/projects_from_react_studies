@@ -1,6 +1,7 @@
 import Tasks from "./Tasks.jsx";
 import { UserContext } from "../store/context";
 import { useContext } from "react";
+import Button from "./Button"
 
 export default function SelectedProject({ project, tasks }) {
 
@@ -17,12 +18,12 @@ export default function SelectedProject({ project, tasks }) {
                     <h1 className="text-3xl font-bold text-stone-600 mb-2">
                         {project.title}
                     </h1>
-                    <button
-                        className="text-stone-600 hover:text-stone-950"
+                    <Button
+                        variant="secondary"
                         onClick={onDeleteProject}
                     >
                         Delete
-                    </button>
+                    </Button>
                 </div>
                 <p className="mb-4 text-stone-400">
                     {formattedDate}
