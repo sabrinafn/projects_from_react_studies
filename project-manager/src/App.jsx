@@ -1,13 +1,57 @@
 import Sidebar from "./components/Sidebar";
 import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
-import { useState } from "react";
+import { useReducer } from "react";
 import SelectedProject from "./components/SelectedProject";
 import { UserContext } from "./store/context";
 
+function projectReducer(state, action) {
+  if (action.type === 'ADD_TASK') {
+    const taskId = Math.random()
+    const newTask = {
+      id: taskId,
+      text: action.payload,
+      projectId: state.selectedProjectId
+    }
+    return {
+      ...state,
+      tasks: [...state.tasks, newTask]
+    }
+  }
+  if (action.type === 'DELETE_TASK') {
+    return {
+      ...state,
+      tasks: state.tasks.filter((task) => task.id !== action.payload)
+    }
+  }
+  if (action.type === 'SELECT_PROJECT') {
+    return {
+      ...state,
+      selectedProjectId: action.payload
+    }
+  }
+  if (action.type === 'ADD_PROJECT') {
+    return {
+      ...state,
+      selectedProjectId: undefined,
+      projects: [...state.projects, action.payload]
+    }
+  }
+  if (action.type === 'DELETE_PROJECT') {
+    return {
+      ...state,
+      selectedProjectId: undefined,
+      projects: state.projects.filter(
+        project => project.id !== state.selectedProjectId
+      )
+    }
+  }
+  return state
+}
+
 function App() {
 
-  const [projectsState, setProjectsState] = useState({
+  const [projectsState, dispatch] = useReducer(projectReducer, {
     selectedProjectId: undefined,
     projects: [],
     tasks: []
@@ -27,80 +71,34 @@ function App() {
   }
 
   function handleAddTask(text) {
-    setProjectsState(prevState => {
-      const taskId = Math.random()
-      const newTask = {
-        id: taskId,
-        text: text,
-        projectId: prevState.selectedProjectId
-      }
-
-      return {
-        ...prevState,
-        tasks: [...prevState.tasks, newTask]
-      }
-    })
+    dispatch({ type: 'ADD_TASK', payload: text })
   }
 
   function handleDeleteTask(taskId) {
-    setProjectsState(prevState => {
-      return {
-        ...prevState,
-        tasks: prevState.tasks.filter((task) => task.id !== taskId)
-      }
-    })
+    dispatch({ type: 'DELETE_TASK', payload: taskId })
   }
 
   function handleSelectProject(id) {
-    setProjectsState(prevState => {
-      return {
-        ...prevState,
-        selectedProjectId: id,
-      }
-    })
+    dispatch({ type: 'SELECT_PROJECT', payload: id })
   }
 
   function handleStartAddProject() {
-    setProjectsState(prevState => {
-      return {
-        ...prevState,
-        selectedProjectId: null,
-      }
-    })
+    dispatch({ type: 'SELECT_PROJECT', payload: null })
   }
 
   function handleCancelAddProject() {
-    setProjectsState(prevState => {
-      return {
-        ...prevState,
-        selectedProjectId: undefined,
-      }
-    })
+    dispatch({ type: 'SELECT_PROJECT', payload: undefined })
   }
 
   function handleAddProject(projectData) {
-    setProjectsState(prevState => {
-      const newProject = {
-        ...projectData,
-        id: Math.random()
-      }
-
-      return {
-        ...prevState,
-        selectedProjectId: undefined,
-        projects: [...prevState.projects, newProject]
-      }
+    dispatch({
+      type: 'ADD_PROJECT',
+      payload: { ...projectData, id: Math.random() }
     })
   }
 
   function handleDeleteProject() {
-    setProjectsState(prevState => {
-      return {
-        ...prevState,
-        selectedProjectId: undefined,
-        projects: prevState.projects.filter((project) => project.id !== prevState.selectedProjectId)
-      }
-    })
+    dispatch({ type: 'DELETE_PROJECT' })
   }
 
   const selectedProject = projectsState.projects.find(project => project.id === projectsState.selectedProjectId)
@@ -120,7 +118,7 @@ function App() {
   return (
     <UserContext value={projectCtx}>
       <main className="h-screen my-8 flex gap-8">
-        <Sidebar/>
+        <Sidebar />
         {content}
       </main>
     </UserContext>
