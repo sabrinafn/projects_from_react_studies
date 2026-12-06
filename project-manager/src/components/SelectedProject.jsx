@@ -2,7 +2,7 @@ import Tasks from "./Tasks.jsx";
 import { UserContext } from "../store/context";
 import { useContext } from "react";
 
-export default function SelectedProject({ project }) {
+export default function SelectedProject({ project, tasks }) {
 
     const formattedDate = new Date(project.dueDate).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -31,7 +31,7 @@ export default function SelectedProject({ project }) {
                     {project.description}
                 </p>
             </header>
-            <Tasks />
+            <Tasks tasks={tasks}/>
         </div>
     )
 }
