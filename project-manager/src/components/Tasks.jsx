@@ -1,6 +1,9 @@
 import NewTask from "./NewTask.jsx"
+import { UserContext } from "../store/context";
+import { useContext } from "react";
 
-export default function Tasks({ tasks, onAddTask, onDeleteTask }) {
+export default function Tasks() {
+    const { tasks, onAddTask, onDeleteTask } = useContext(UserContext)
     return (
         <section>
             <h2
@@ -8,8 +11,7 @@ export default function Tasks({ tasks, onAddTask, onDeleteTask }) {
             >
                 Tasks
             </h2>
-            <NewTask
-                onAddTask={onAddTask} />
+            <NewTask/>
             {tasks.length === 0 && (
                 <p className="text-stone-800 my-4">
                     This project does not have any tasks yet.

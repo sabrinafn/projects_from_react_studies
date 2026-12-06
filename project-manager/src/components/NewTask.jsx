@@ -1,6 +1,9 @@
 import { useState } from "react"
+import { UserContext } from "../store/context";
+import { useContext } from "react";
 
-export default function NewTask({ onAddTask }) {
+export default function NewTask() {
+    const { onAddTask } = useContext(UserContext)
     const [enteredTask, setEnteredTask] = useState('')
 
     function handleChange(event) {

@@ -3,6 +3,7 @@ import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
 import { useState } from "react";
 import SelectedProject from "./components/SelectedProject";
+import { UserContext } from "./store/context";
 
 function App() {
 
@@ -12,7 +13,20 @@ function App() {
     tasks: []
   })
 
-  function handleAddTask(text)  {
+  const projectCtx = {
+    projects: projectsState.projects,
+    selectedProjectId: projectsState.selectedProjectId,
+    tasks: projectsState.tasks,
+    onStartAddProject: handleStartAddProject,
+    onSelectProject: handleSelectProject,
+    onAddProject: handleAddProject,
+    onDeleteProject: handleDeleteProject,
+    onAddTask: handleAddTask,
+    onDeleteTask: handleDeleteTask,
+    onCancelAddProject: handleCancelAddProject
+  }
+
+  function handleAddTask(text) {
     setProjectsState(prevState => {
       const taskId = Math.random()
       const newTask = {
@@ -91,32 +105,22 @@ function App() {
 
   const selectedProject = projectsState.projects.find(project => project.id === projectsState.selectedProjectId)
   const selectedProjectTasks = projectsState.tasks.filter(task => task.projectId === projectsState.selectedProjectId)
-  let content = (
-    <SelectedProject
-      project={selectedProject}
-      onDelete={handleDeleteProject}
-      onAddTask={handleAddTask}
-      onDeleteTask={handleDeleteTask} 
-      tasks={selectedProjectTasks}/>
-    )
+  let content = ( <SelectedProject project={selectedProject} /> )
 
   if (projectsState.selectedProjectId === null) {
-    content = <NewProject onAdd={handleAddProject} onCancel={handleCancelAddProject} />
+    content = <NewProject />
   } else if (projectsState.selectedProjectId === undefined) {
-    content = <NoProjectSelected onStartAddProject={handleStartAddProject} />
+    content = <NoProjectSelected />
   }
 
   return (
-    <main className="h-screen my-8 flex gap-8">
-      <Sidebar
-        onStartAddProject={handleStartAddProject}
-        projects={projectsState.projects}
-        onSelectProject={handleSelectProject}
-        selectedProjectId={projectsState.selectedProjectId}
-      />
-      {content}
-    </main>
-  );
+    <UserContext value={projectCtx}>
+      <main className="h-screen my-8 flex gap-8">
+        <Sidebar/>
+        {content}
+      </main>
+    </UserContext>
+  )
 }
 
 export default App;

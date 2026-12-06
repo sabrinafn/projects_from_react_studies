@@ -1,8 +1,11 @@
 import Input from "./Input.jsx"
 import { useRef } from "react"
 import Modal from "./Modal.jsx"
+import { UserContext } from "../store/context";
+import { useContext } from "react";
 
-export default function NewProject({ onAdd, onCancel }) {
+export default function NewProject() {
+    const { onAddProject, onCancelAddProject } = useContext(UserContext)
     const title = useRef()
     const description = useRef()
     const dueDate = useRef()
@@ -21,7 +24,7 @@ export default function NewProject({ onAdd, onCancel }) {
             return
         }
 
-        onAdd({
+        onAddProject({
             title: enteredTitle,
             description: enteredDescription,
             dueDate: enteredDueDate
@@ -48,7 +51,7 @@ export default function NewProject({ onAdd, onCancel }) {
                     <li>
                         <button
                             className="text-stone-800 hover:text-stone-950"
-                            onClick={onCancel}>
+                            onClick={onCancelAddProject}>
                             Cancel
                         </button>
                     </li>
