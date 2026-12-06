@@ -1,73 +1,14 @@
+import { useReducer } from "react";
+import { UserContext } from "./store/context";
+import { initialProjectState } from "./store/project-reducer";
+import projectReducer from "./store/project-reducer";
 import Sidebar from "./components/Sidebar";
 import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
-import { useReducer } from "react";
 import SelectedProject from "./components/SelectedProject";
-import { UserContext } from "./store/context";
-
-function projectReducer(state, action) {
-  if (action.type === 'ADD_TASK') {
-    const taskId = Math.random()
-    const newTask = {
-      id: taskId,
-      text: action.payload,
-      projectId: state.selectedProjectId
-    }
-    return {
-      ...state,
-      tasks: [...state.tasks, newTask]
-    }
-  }
-  if (action.type === 'DELETE_TASK') {
-    return {
-      ...state,
-      tasks: state.tasks.filter((task) => task.id !== action.payload)
-    }
-  }
-  if (action.type === 'SELECT_PROJECT') {
-    return {
-      ...state,
-      selectedProjectId: action.payload
-    }
-  }
-  if (action.type === 'START_NEW_PROJECT') {
-    return {
-      ...state,
-      selectedProjectId: null
-    }
-  }
-  if (action.type === 'CANCEL_NEW_PROJECT') {
-    return {
-      ...state,
-      selectedProjectId: undefined
-    }
-  }
-  if (action.type === 'ADD_PROJECT') {
-    return {
-      ...state,
-      selectedProjectId: undefined,
-      projects: [...state.projects, action.payload]
-    }
-  }
-  if (action.type === 'DELETE_PROJECT') {
-    return {
-      ...state,
-      selectedProjectId: undefined,
-      projects: state.projects.filter(
-        project => project.id !== state.selectedProjectId
-      )
-    }
-  }
-  return state
-}
 
 function App() {
-
-  const [projectsState, dispatch] = useReducer(projectReducer, {
-    selectedProjectId: undefined,
-    projects: [],
-    tasks: []
-  })
+  const [projectsState, dispatch] = useReducer(projectReducer, initialProjectState)
 
   const projectCtx = {
     projects: projectsState.projects,
@@ -83,7 +24,10 @@ function App() {
   }
 
   function handleAddTask(text) {
-    dispatch({ type: 'ADD_TASK', payload: text })
+    dispatch({
+      type: 'ADD_TASK',
+      payload: { id: Math.random(), text }
+    })
   }
 
   function handleDeleteTask(taskId) {
