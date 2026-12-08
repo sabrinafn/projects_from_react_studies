@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react"
-import QUESTIONS from "../questions"
-import quizCompleteImg from '../assets/quiz-complete.png'
+import QUESTIONS from "../questions.js"
 import Question from "./Question"
+import Summary from "./Summary"
 
 export default function Quiz() {
   const [userAnswers, setUserAnswers] = useState([])
@@ -20,10 +20,8 @@ export default function Quiz() {
 
   if (quizIsComplete) {
     return (
-      <div id="summary">
-        <img src={quizCompleteImg} alt="Trophy Icon" />
-        <h2>Quiz Completed!</h2>
-      </div>
+      <Summary
+      userAnswers={userAnswers} />
     )
   }
 
