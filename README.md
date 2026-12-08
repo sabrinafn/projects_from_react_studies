@@ -6,12 +6,12 @@ This repository is a collection of projects built while studying React.
 ## Repository structure
 
 ```text
-investment-calculator/  Investment growth calculator
-tic-tac-toe/            Two-player Tic-Tac-Toe game
-countdown/              Timer challenges
-project-manager/        Project and task manager
-quiz/                   Timed React knowledge quiz
-REACT_STUDY_TRACKER.md  React concepts practiced in the projects
+00-tic-tac-toe/            Two-player Tic-Tac-Toe game
+01-investment-calculator/  Investment growth calculator
+02-countdown/              Timer challenges
+03-project-manager/        Project and task manager
+04-quiz/                   Timed React knowledge quiz
+REACT_STUDY_TRACKER.md     React concepts practiced in the projects
 ```
 
 ## Running a project
