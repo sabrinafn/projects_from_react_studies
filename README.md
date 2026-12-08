@@ -10,71 +10,47 @@ investment-calculator/  Investment growth calculator
 tic-tac-toe/            Two-player Tic-Tac-Toe game
 countdown/              Timer challenges
 project-manager/        Project and task manager
+quiz/                   Timed React knowledge quiz
+REACT_STUDY_TRACKER.md  React concepts practiced in the projects
 ```
+
+## Running a project
+
+Each project is a separate app. From the repository root, replace `<project-directory>` with the directory name listed above:
+
+```bash
+cd <project-directory>
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## React concepts
+
+See the [React Study Tracker](./REACT_STUDY_TRACKER.md).
 
 ## Investment Calculator
 
 Calculates investment growth over time based on the initial investment, annual contributions, expected return, and investment duration.
 
-### How to run
 
-The project uses Node.js and npm. From the repository root, start the app with:
+## Quiz
 
-```bash
-cd investment-calculator
-npm install
-npm run dev
-```
-
-Open the local URL shown by Vite in your browser.
+Answer multiple-choice questions about React, each with a 10-second timer. The quiz shows a completion summary with the percentages of correct, incorrect, and skipped answers.
 
 
 ## Project Manager
 
-Create, select, and delete projects with a title, description, and due date. Add and delete tasks associated with each project. 
-
-### How to run
-
-The project uses Node.js and npm. From the repository root, start the app with:
-
-```bash
-cd project-manager
-npm install
-npm run dev
-```
-
-Open the local URL shown by Vite in your browser.
+Create, select, and delete projects with a title, description, and due date. Add and delete tasks associated with each project.
 
 
 ## Timer Challenges
 
 Set a player name, then try to stop each timer as close as possible to its target. The app includes four challenges from 1 to 15 seconds and shows your score or a timeout result when a challenge ends.
 
-### How to run
-
-The project uses Node.js and npm. From the repository root, start the app with:
-
-```bash
-cd countdown
-npm install
-npm run dev
-```
-
-Open the local URL shown by Vite in your browser.
-
 
 ## Tic-Tac-Toe
 
-
-### How to run
-
-The project uses Node.js and npm. From the repository root, start the app with:
-
-```bash
-cd tic-tac-toe
-npm install
-npm run dev
-```
-
-Open the local URL shown by Vite in your browser.
+A classic two-player game where players take turns marking the board. The first player to get three in a row wins.
 
