@@ -1,6 +1,11 @@
-import { useRef } from "react"
+import { useRef } from 'react'
 
-export default function Answers({ answers, selectedAnswer, answerState, onSelect }) {
+export default function Answers({
+  answers,
+  selectedAnswer,
+  answerState,
+  onSelect,
+}) {
   const shuffledAnswers = useRef()
 
   if (!shuffledAnswers.current) {
@@ -17,7 +22,10 @@ export default function Answers({ answers, selectedAnswer, answerState, onSelect
         if (answerState == 'answered' && isSelected) {
           cssClasses = 'selected'
         }
-        if ((answerState == 'correct' || answerState === 'wrong') && isSelected) {
+        if (
+          (answerState == 'correct' || answerState === 'wrong') &&
+          isSelected
+        ) {
           cssClasses = answerState
         }
         return (
@@ -25,8 +33,7 @@ export default function Answers({ answers, selectedAnswer, answerState, onSelect
             <button
               onClick={() => onSelect(answer)}
               className={cssClasses}
-              disabled={answerState !== ''}
-            >
+              disabled={answerState !== ''}>
               {answer}
             </button>
           </li>

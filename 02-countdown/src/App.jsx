@@ -1,4 +1,4 @@
-import Player from './components/Player.jsx';
+import Player from './components/Player.jsx'
 import TimerChallenge from './components/TimerChallenge.jsx'
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
         <TimerChallenge title="Pros only" targetTime={15} />
       </div>
     </>
-  );
+  )
 }
 
-export default App;
+export default App

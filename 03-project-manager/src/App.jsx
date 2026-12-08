@@ -1,12 +1,15 @@
-import { useReducer } from "react";
-import { UserContext } from "./store/context";
-import { initialProjectState } from "./store/project-reducer";
-import projectReducer from "./store/project-reducer";
-import Sidebar from "./components/Sidebar";
-import ProjectContent from "./components/ProjectContent";
+import { useReducer } from 'react'
+import { UserContext } from './store/context'
+import { initialProjectState } from './store/project-reducer'
+import projectReducer from './store/project-reducer'
+import Sidebar from './components/Sidebar'
+import ProjectContent from './components/ProjectContent'
 
 function App() {
-  const [projectsState, dispatch] = useReducer(projectReducer, initialProjectState)
+  const [projectsState, dispatch] = useReducer(
+    projectReducer,
+    initialProjectState
+  )
 
   const projectCtx = {
     projects: projectsState.projects,
@@ -18,13 +21,13 @@ function App() {
     onCreateProject: handleCreateProject,
     onDeleteProject: handleDeleteProject,
     onAddTask: handleAddTask,
-    onDeleteTask: handleDeleteTask
+    onDeleteTask: handleDeleteTask,
   }
 
   function handleAddTask(text) {
     dispatch({
       type: 'ADD_TASK',
-      payload: { id: Math.random(), text }
+      payload: { id: Math.random(), text },
     })
   }
 
@@ -47,7 +50,7 @@ function App() {
   function handleCreateProject(projectData) {
     dispatch({
       type: 'ADD_PROJECT',
-      payload: { ...projectData, id: Math.random() }
+      payload: { ...projectData, id: Math.random() },
     })
   }
 
@@ -69,4 +72,4 @@ function App() {
   )
 }
 
-export default App;
+export default App

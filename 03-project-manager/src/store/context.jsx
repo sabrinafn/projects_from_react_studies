@@ -1,4 +1,4 @@
-import { createContext } from "react"
+import { createContext } from 'react'
 
 export const UserContext = createContext({
   selectedProjectId: undefined,
@@ -10,5 +10,5 @@ export const UserContext = createContext({
   onCreateProject: () => {},
   onDeleteProject: () => {},
   onAddTask: () => {},
-  onDeleteTask: () => {}
+  onDeleteTask: () => {},
 })

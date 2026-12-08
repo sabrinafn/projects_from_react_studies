@@ -13,7 +13,7 @@ export default function QuestionTimer({ timeout, onTimeout, mode }) {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setRemainingTime(prevRemainingTime => prevRemainingTime - 100)
+      setRemainingTime((prevRemainingTime) => prevRemainingTime - 100)
     }, 100)
 
     return () => {
@@ -21,13 +21,12 @@ export default function QuestionTimer({ timeout, onTimeout, mode }) {
     }
   }, [])
 
-
-
   return (
-    <progress 
-    id="question-time" 
-    max={timeout} 
-    value={remainingTime}
-    className={mode} />
+    <progress
+      id="question-time"
+      max={timeout}
+      value={remainingTime}
+      className={mode}
+    />
   )
 }

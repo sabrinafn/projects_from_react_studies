@@ -69,4 +69,4 @@ export default [
       'Using an if-else statement.',
     ],
   },
-];
+]

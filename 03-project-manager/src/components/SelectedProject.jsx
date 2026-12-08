@@ -1,15 +1,14 @@
-import Tasks from "./Tasks.jsx";
-import { UserContext } from "../store/context";
-import { useContext } from "react";
-import Button from "./Button"
+import Tasks from './Tasks.jsx'
+import { UserContext } from '../store/context'
+import { useContext } from 'react'
+import Button from './Button'
 
 export default function SelectedProject({ project, tasks }) {
-
   const formattedDate = new Date(project.dueDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
-  });
+    day: 'numeric',
+  })
   const { onDeleteProject } = useContext(UserContext)
   return (
     <div className="w-[35rem] mt-16">
@@ -18,21 +17,16 @@ export default function SelectedProject({ project, tasks }) {
           <h1 className="text-3xl font-bold text-stone-600 mb-2">
             {project.title}
           </h1>
-          <Button
-            variant="secondary"
-            onClick={onDeleteProject}
-          >
-                        Delete
+          <Button variant="secondary" onClick={onDeleteProject}>
+            Delete
           </Button>
         </div>
-        <p className="mb-4 text-stone-400">
-          {formattedDate}
-        </p>
+        <p className="mb-4 text-stone-400">{formattedDate}</p>
         <p className="text-stone-600 whitespace-pre-wrap">
           {project.description}
         </p>
       </header>
-      <Tasks tasks={tasks}/>
+      <Tasks tasks={tasks} />
     </div>
   )
 }

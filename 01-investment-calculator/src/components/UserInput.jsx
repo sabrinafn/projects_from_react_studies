@@ -1,5 +1,4 @@
-export default function UserInput({ inputValues, setInputValues, handleInputChange }) {
-
+export default function UserInput({ inputValues, handleInputChange }) {
   return (
     <div id="user-input">
       <div className="input-group">
@@ -10,7 +9,9 @@ export default function UserInput({ inputValues, setInputValues, handleInputChan
               type="number"
               required
               value={inputValues.initialInvestment}
-              onChange={(event) => handleInputChange("initialInvestment", event.target.value)}
+              onChange={(event) =>
+                handleInputChange('initialInvestment', event.target.value)
+              }
             />
           </p>
           <p>
@@ -19,7 +20,10 @@ export default function UserInput({ inputValues, setInputValues, handleInputChan
               type="number"
               required
               value={inputValues.expectedReturn}
-              onChange={(event) => handleInputChange("expectedReturn", event.target.value)} />
+              onChange={(event) =>
+                handleInputChange('expectedReturn', event.target.value)
+              }
+            />
           </p>
         </div>
         <div>
@@ -29,7 +33,10 @@ export default function UserInput({ inputValues, setInputValues, handleInputChan
               type="number"
               required
               value={inputValues.annualInvestment}
-              onChange={(event) => handleInputChange("annualInvestment", event.target.value)} />
+              onChange={(event) =>
+                handleInputChange('annualInvestment', event.target.value)
+              }
+            />
           </p>
           <p>
             <label>Duration:</label>
@@ -37,7 +44,10 @@ export default function UserInput({ inputValues, setInputValues, handleInputChan
               type="number"
               required
               value={inputValues.duration}
-              onChange={(event) => handleInputChange("duration", event.target.value)} />
+              onChange={(event) =>
+                handleInputChange('duration', event.target.value)
+              }
+            />
           </p>
         </div>
       </div>
