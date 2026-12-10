@@ -11,6 +11,7 @@ This repository is a collection of projects built while studying React.
 02-countdown/              Timer challenges
 03-project-manager/        Project and task manager
 04-quiz/                   Timed React knowledge quiz
+05-react-forms/            Sign-up form with validation helpers
 REACT_STUDY_TRACKER.md     React concepts practiced in the projects
 ```
 
@@ -38,6 +39,10 @@ Calculates investment growth over time based on the initial investment, annual c
 ## Quiz
 
 Answer multiple-choice questions about React, each with a 10-second timer. The quiz shows a completion summary with the percentages of correct, incorrect, and skipped answers.
+
+## React Forms
+
+Collect sign-up details with a form and reusable validation helpers.
 
 
 ## Project Manager
