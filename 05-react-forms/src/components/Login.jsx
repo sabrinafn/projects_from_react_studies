@@ -1,17 +1,48 @@
+import { useState } from 'react'
+
 export default function Login() {
+  const [userData, setUserData] = useState({
+    email: '',
+    password: '',
+  })
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    console.log('User email: ' + userData.email)
+    console.log('User passwored: ' + userData.password)
+  }
+
+  function handleUserData(identifier, event) {
+    setUserData((prevValues) => ({
+      ...prevValues,
+      [identifier]: event.target.value,
+    }))
+  }
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <h2>Login</h2>
 
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" />
+          <input
+            id="email"
+            type="email"
+            name="email"
+            onChange={(event) => handleUserData('email', event)}
+            value={userData.email}
+          />
         </div>
 
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" name="password" />
+          <input
+            id="password"
+            type="password"
+            name="password"
+            onChange={(event) => handleUserData('password', event)}
+            value={userData.password}
+          />
         </div>
       </div>
 

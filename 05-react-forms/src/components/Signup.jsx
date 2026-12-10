@@ -1,6 +1,17 @@
 export default function Signup() {
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    const data = new FormData(event.target)
+    const acquisitionChannel = data.getAll('acquisition')
+    const userData = Object.fromEntries(data.entries())
+    data.acquisition = acquisitionChannel
+    console.log(userData)
+  
+  }
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
