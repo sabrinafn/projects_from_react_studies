@@ -7,7 +7,7 @@ import {
 } from '../util/validation.js'
 
 export default function Signup({ onGoHome }) {
-  function signupAction(prevFormState,  formData) {
+  function signupAction(prevFormState, formData) {
     const email = formData.get('email')
     const password = formData.get('password')
     const confirmPassword = formData.get('confirm-password')
@@ -47,7 +47,19 @@ export default function Signup({ onGoHome }) {
     }
 
     if (errors.length > 0) {
-      return { errors }
+      return {
+        errors,
+        data: {
+          email,
+          password,
+          confirmPassword,
+          firstName,
+          lastName,
+          role,
+          terms,
+          acquisitionChannel,
+        },
+      }
     }
     return { errors: null }
   }
@@ -57,13 +69,19 @@ export default function Signup({ onGoHome }) {
   })
 
   return (
-    <form action={formAction} noValidate >
+    <form action={formAction} noValidate>
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
       <div className="control">
         <label htmlFor="email">Email</label>
-        <input id="email" type="email" name="email" required />
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          defaultValue={formState.data?.email}
+        />
       </div>
 
       <div className="control-row">
@@ -75,6 +93,7 @@ export default function Signup({ onGoHome }) {
             name="password"
             required
             minLength={6}
+            defaultValue={formState.data?.password}
           />
         </div>
 
@@ -85,6 +104,7 @@ export default function Signup({ onGoHome }) {
             type="password"
             name="confirm-password"
             required
+            defaultValue={formState.data?.confirmPassword}
           />
         </div>
       </div>
@@ -94,18 +114,34 @@ export default function Signup({ onGoHome }) {
       <div className="control-row">
         <div className="control">
           <label htmlFor="first-name">First Name</label>
-          <input type="text" id="first-name" name="first-name" required />
+          <input
+            type="text"
+            id="first-name"
+            name="first-name"
+            required
+            defaultValue={formState.data?.firstName}
+          />
         </div>
 
         <div className="control">
           <label htmlFor="last-name">Last Name</label>
-          <input type="text" id="last-name" name="last-name" required />
+          <input
+            type="text"
+            id="last-name"
+            name="last-name"
+            required
+            defaultValue={formState.data?.lastName}
+          />
         </div>
       </div>
 
       <div className="control">
         <label htmlFor="role">What best describes your role?</label>
-        <select id="role" name="role" required>
+        <select
+          id="role"
+          name="role"
+          required
+          defaultValue={formState.data?.role}>
           <option value="student">Student</option>
           <option value="teacher">Teacher</option>
           <option value="employee">Employee</option>
@@ -122,6 +158,9 @@ export default function Signup({ onGoHome }) {
             id="google"
             name="acquisition"
             value="google"
+            defaultChecked={formState.data?.acquisitionChannel.includes(
+              'google'
+            )}
           />
           <label htmlFor="google">Google</label>
         </div>
@@ -132,12 +171,23 @@ export default function Signup({ onGoHome }) {
             id="friend"
             name="acquisition"
             value="friend"
+            defaultChecked={formState.data?.acquisitionChannel.includes(
+              'friend'
+            )}
           />
           <label htmlFor="friend">Referred by friend</label>
         </div>
 
         <div className="control">
-          <input type="checkbox" id="other" name="acquisition" value="other" />
+          <input
+            type="checkbox"
+            id="other"
+            name="acquisition"
+            value="other"
+            defaultChecked={formState.data?.acquisitionChannel.includes(
+              'other'
+            )}
+          />
           <label htmlFor="other">Other</label>
         </div>
       </fieldset>
@@ -149,6 +199,7 @@ export default function Signup({ onGoHome }) {
             id="terms-and-conditions"
             name="terms"
             required
+            defaultChecked={formState.data?.terms}
           />
           I agree to the terms and conditions
         </label>
