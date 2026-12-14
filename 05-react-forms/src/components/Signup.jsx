@@ -1,29 +1,63 @@
-import { useState } from 'react'
+import { useActionState } from 'react'
+import {
+  isEmail,
+  isEqualsToOtherValue,
+  isNotEmpty,
+  hasMinLength,
+} from '../util/validation.js'
 
 export default function Signup({ onGoHome }) {
-  const [passwordsAreNotEqual, setPasswordsAreNotEqual] = useState(false)
+  function signupAction(prevFormState,  formData) {
+    const email = formData.get('email')
+    const password = formData.get('password')
+    const confirmPassword = formData.get('confirm-password')
+    const firstName = formData.get('first-name')
+    const lastName = formData.get('last-name')
+    const role = formData.get('role')
+    const terms = formData.get('terms')
+    const acquisitionChannel = formData.getAll('acquisition')
 
-  function handleSubmit(event) {
-    event.preventDefault()
+    let errors = []
 
-    const data = new FormData(event.target)
-    const acquisitionChannel = data.getAll('acquisition')
-    const userData = Object.fromEntries(data.entries())
-    userData.acquisition = acquisitionChannel
-
-    if (userData.password !== userData['confirm-password']) {
-      setPasswordsAreNotEqual(true)
-      return
+    if (!isEmail(email)) {
+      errors.push('Invalid email address.')
     }
 
-    setPasswordsAreNotEqual(false)
-    console.log(userData)
+    if (!isNotEmpty(password) || !hasMinLength(password, 6)) {
+      errors.push('You must provide a password with at least six characters')
+    }
 
-    // to reset form after submission
-    // event.target.reset()
+    if (!isEqualsToOtherValue(password, confirmPassword)) {
+      errors.push('Passwords do not match.')
+    }
+
+    if (!isNotEmpty(firstName) || !isNotEmpty(lastName)) {
+      errors.push('Please provide both your first and last name.')
+    }
+
+    if (!isNotEmpty(role)) {
+      errors.push('Please select a role.')
+    }
+
+    if (!terms) {
+      errors.push('You must agree to the terms and conditions.')
+    }
+    if (acquisitionChannel.length === 0) {
+      errors.push('Please select at least one acquisition channel.')
+    }
+
+    if (errors.length > 0) {
+      return { errors }
+    }
+    return { errors: null }
   }
+
+  const [formState, formAction] = useActionState(signupAction, {
+    errors: null,
+  })
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form action={formAction} noValidate >
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
@@ -52,9 +86,6 @@ export default function Signup({ onGoHome }) {
             name="confirm-password"
             required
           />
-          <div className="control-error">
-            {passwordsAreNotEqual && <p>Passwords must match</p>}
-          </div>
         </div>
       </div>
 
@@ -122,6 +153,14 @@ export default function Signup({ onGoHome }) {
           I agree to the terms and conditions
         </label>
       </div>
+
+      {formState.errors && (
+        <ul className="error">
+          {formState.errors.map((error) => (
+            <li key={error}>{error}</li>
+          ))}
+        </ul>
+      )}
 
       <p className="form-actions">
         <button type="button" className="button button-flat" onClick={onGoHome}>

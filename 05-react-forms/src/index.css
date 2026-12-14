@@ -120,6 +120,10 @@ fieldset {
   margin: 0;
 }
 
+.error {
+  color: #ffca99;
+}
+
 .control-row {
   display: flex;
   flex-wrap: wrap;
