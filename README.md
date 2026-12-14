@@ -11,7 +11,7 @@ This repository is a collection of projects built while studying React.
 02-countdown/              Timer challenges
 03-project-manager/        Project and task manager
 04-quiz/                   Timed React knowledge quiz
-05-react-forms/            Sign-up form with validation helpers
+05-react-forms/            Login and sign-up forms with validation
 REACT_STUDY_TRACKER.md     React concepts practiced in the projects
 ```
 
@@ -42,7 +42,9 @@ Answer multiple-choice questions about React, each with a 10-second timer. The q
 
 ## React Forms
 
-Collect sign-up details with a form and reusable validation helpers.
+Navigate between login and sign-up forms. Login validates inputs on blur, while
+sign-up validates submitted form data through a React form action and preserves
+entries when validation errors are shown.
 
 
 ## Project Manager
